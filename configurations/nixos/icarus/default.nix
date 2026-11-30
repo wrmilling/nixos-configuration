@@ -63,7 +63,6 @@
     nixos.visualBoot.enable = true;
     nixos.vpn.enable = true;
     nixos.wireshark.enable = true;
-    nixos.onedrive.enable = true;
   };
 
   boot.kernelPackages = pkgs.linuxPackages_latest;

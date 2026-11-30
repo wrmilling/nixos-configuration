@@ -154,6 +154,23 @@ in
           '';
         };
 
+        # fast-resume's ratatui-image graphics probe stops reading at the DSR
+        # reply, but herdr returns the kitty reply after it, so the leftover
+        # `ESC _ Gi=31;OK ESC \` lands in fr's search box. Skip the probe
+        # (--no-images) inside herdr. herdr-core panes set HC_TERMINAL_SOCKET;
+        # older/other herdr modes set HERDR_ENV.
+        fr = {
+          description = "fast-resume; disables image probe inside herdr";
+          wraps = "fr";
+          body = ''
+            if set -q HC_TERMINAL_SOCKET; or set -q HERDR_ENV
+                command fr --no-images $argv
+            else
+                command fr $argv
+            end
+          '';
+        };
+
         # https://github.com/fish-shell/fish-shell/issues/1279#issuecomment-1203233446
         _report_time = {
           description = "Reports runtime of long commands";

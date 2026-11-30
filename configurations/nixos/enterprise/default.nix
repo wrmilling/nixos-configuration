@@ -56,7 +56,6 @@
     nixos.tailscale.enable = true;
     nixos.virtualization.enable = true;
     nixos.visualBoot.enable = true;
-    nixos.onedrive.enable = true;
   };
 
   boot.kernelPackages = pkgs.linuxPackages_latest;
