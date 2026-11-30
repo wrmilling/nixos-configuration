@@ -11,12 +11,6 @@ in
   options.modules.home.graphical.onedrivegui = {
     enable = lib.mkEnableOption "onedrive client and OneDriveGUI, with an autostart memory cap and OOM restart";
 
-    memoryHigh = lib.mkOption {
-      type = lib.types.str;
-      default = "3G";
-      description = "MemoryHigh for the OneDriveGUI autostart unit (GUI + onedrive client).";
-    };
-
     memoryMax = lib.mkOption {
       type = lib.types.str;
       default = "4G";
@@ -40,7 +34,6 @@ in
           StartLimitBurst = 5;
         };
         Service = {
-          MemoryHigh = cfg.memoryHigh;
           MemoryMax = cfg.memoryMax;
           OOMPolicy = "stop";
           Restart = "on-failure";
