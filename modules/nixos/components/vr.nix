@@ -30,14 +30,14 @@ in
       highPriority = true;
     };
 
-    # STEAMVR_LH_ENABLE segfaults monado-service (null HmdDriverFactory call
-    # in steamvr_lh_create_devices); libsurvive tracks the Index fine without it.
-
     # Mercury (camera hand tracking) segfaults in onnxruntime: nixpkgs' monado
     # doesn't ship its ONNX models, so the model load fails and the driver
     # still tries to run inference on the resulting invalid session.
     systemd.user.services.monado.environment = {
       LH_HANDTRACKING = "OFF";
+      # SteamVR's lighthouse driver (needs SteamVR installed, not running): much steadier than libsurvive.
+      # Controllers must be on before Monado starts (LH_DISCOVER_WAIT_MS, default 3 s).
+      STEAMVR_LH_ENABLE = "true";
       # Graphics compositor: draws overlay layers as geometry, so WayVR at 120% costs less than compute at 90%.
       XRT_COMPOSITOR_COMPUTE = "0";
       XRT_COMPOSITOR_SCALE_PERCENTAGE = "120";
