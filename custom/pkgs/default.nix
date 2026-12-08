@@ -8,7 +8,6 @@ rec {
   cc9s = pkgs.callPackage ./cc9s { };
   kubernetes-mcp-server = pkgs.callPackage ./kubernetes-mcp-server { };
   flux-operator-mcp = pkgs.callPackage ./flux-operator-mcp { };
-  gomuks-desktop = pkgs.callPackage ./gomuks-desktop { };
   herdr-core = pkgs.callPackage ./herdr-core { };
   herdr-app = pkgs.callPackage ./herdr-app { };
   codegraph = pkgs.callPackage ./codegraph { };
@@ -17,6 +16,7 @@ rec {
   wizcli = pkgs.callPackage ./wizcli { };
   m5burner = pkgs.callPackage ./m5burner { };
   maki = pkgs.callPackage ./maki { };
+  onedrive = pkgs.callPackage ./onedrive { };
   xr-video-player = pkgs.callPackage ./xr-video-player { };
   fusion360 = pkgs.callPackage ./fusion360 { };
   # Not callPackage: NixOS re-overrides the kernel, which needs the kernel's own .override, not callPackage's.

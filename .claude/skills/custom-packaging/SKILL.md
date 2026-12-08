@@ -91,8 +91,8 @@ os/arch naming, `fetchurl` (`sha256 = versions.hashes.${stdenv.hostPlatform.syst
 `installPhase` installs straight to `$out/bin`.
 
 **`fetchzip`-based GUI app** (Electron/Chromium-style apps shipped as a zip
-or `.deb`, need desktop integration) — canonical examples:
-`custom/pkgs/m5burner`, `custom/pkgs/gomuks-desktop`.
+or `.deb`, need desktop integration) — canonical example:
+`custom/pkgs/m5burner`.
 `stdenv.mkDerivation (finalAttrs: { ... })`, `passthru.runtimeLibraries` +
 `wrapProgram`/`makeWrapper` with `LD_LIBRARY_PATH`, `makeDesktopItem`. The
 hash is of the *unpacked* tree — see the hash-fetching section below, this
@@ -142,7 +142,7 @@ one-off utilities.
    - The single latest release isn't guaranteed to have what you need (e.g.
      not every tag ships the asset this package cares about) — list and scan
      recent releases instead of trusting `/latest`
-     (`custom/pkgs/gomuks-desktop/update.sh`).
+     (the removed `custom/pkgs/gomuks-desktop/update.sh` in git history).
    - The package intentionally tracks upstream's default branch past its
      last tag rather than "latest release" (documented, with the reasoning,
      in `custom/pkgs/slides-git/update.sh`) — use the branch/commit API

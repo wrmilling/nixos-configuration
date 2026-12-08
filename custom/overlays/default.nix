@@ -16,10 +16,7 @@
   # Provides pkgs.fast-resume from the angristan/fast-resume flake's own
   # package output (no overlays output upstream, unlike claude-code-nix).
   fast-resume = final: _prev: {
-    # Upstream package lacks the system libs cargoSetupHook now forces; drop once fixed.
-    fast-resume =
-      inputs.fast-resume.packages.${final.stdenv.hostPlatform.system}.default.overrideAttrs
-        { dontCargoUseSystemLibs = true; };
+    fast-resume = inputs.fast-resume.packages.${final.stdenv.hostPlatform.system}.default;
   };
 
   claude-desktop = final: _prev: {

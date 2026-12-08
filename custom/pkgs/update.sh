@@ -35,7 +35,7 @@ update_one() {
   fi
 }
 
-# Packages whose update.sh just delegates to a sibling's (e.g. gomuks-desktop) don't need their own entry.
+# Packages whose update.sh just delegates to a sibling's don't need their own entry.
 is_delegate() {
   local pkg_dir="$1"
   [[ -x "$pkg_dir/update.sh" ]] && grep -qE '^exec ".*/update\.sh"' "$pkg_dir/update.sh"

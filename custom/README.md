@@ -8,7 +8,6 @@ Definition of custom packages which are generally not yet available in upstream 
 - [slides-git](pkgs/slides-git) — Terminal based presentation tool (upstream build from git).
 - [kubernetes-mcp-server](pkgs/kubernetes-mcp-server) — MCP server for Kubernetes cluster interaction.
 - [flux-operator-mcp](pkgs/flux-operator-mcp) — MCP server for FluxCD GitOps cluster management.
-- [gomuks-desktop](pkgs/gomuks-desktop) — Electron wrapper for gomuks (Matrix client), built from upstream's prebuilt .deb.
 - [herdr-core](pkgs/herdr-core) — Server and CLI (`hc`) behind the Herdr desktop app; on the agent-sandbox guest so a host app can add it as a machine.
 - [herdr-app](pkgs/herdr-app) — Herdr desktop app for Linux, from upstream's prebuilt release tarball (the app's self-update stays off).
 - [codegraph](pkgs/codegraph) — Local code knowledge graph MCP server for AI coding agents (tracked ahead of the nixpkgs-provided version).
@@ -17,6 +16,7 @@ Definition of custom packages which are generally not yet available in upstream 
 - [wizcli](pkgs/wizcli) — Wiz CLI for scanning and interacting with the Wiz platform.
 - [m5burner](pkgs/m5burner) — M5Stack firmware burning tool.
 - [maki](pkgs/maki) — AI coding agent extendable by neovim-like Lua plugins (tontinton/maki).
+- [onedrive](pkgs/onedrive) — OneDrive client from upstream master, shadowing nixpkgs for the monitor-mode memory fix (#3954) until a release past 2.5.12 lands in nixpkgs.
 - [xr-video-player](pkgs/xr-video-player) — OpenXR/Wayland VR video player, built from git (no upstream releases yet).
 - [fusion360](pkgs/fusion360) — Launcher that sets up a Wine/DXVK prefix and installs Autodesk Fusion 360 (proprietary, Windows-only) from Autodesk's own installer on first run; no upstream binary is fetched or pinned by Nix, so there is no `update.sh`.
 - [linux-pinebook-pro](pkgs/linux-pinebook-pro) — nixpkgs' latest kernel plus out-of-tree RK3399 Type-C DP patches for USB-C DisplayPort alt mode on the Pinebook Pro; version follows nixpkgs (no `update.sh`), built and cached by `.github/workflows/build-kernel.yml`.
