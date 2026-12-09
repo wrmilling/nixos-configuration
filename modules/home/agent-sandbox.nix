@@ -280,6 +280,8 @@ in
           settings = {
             options = {
               localAnnounceEnabled = false;
+              globalAnnounceEnabled = false;
+              relaysEnabled = false;
               urAccepted = -1;
             };
             devices.${sessionSync.hub.name} = {

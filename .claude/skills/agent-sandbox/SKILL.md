@@ -467,8 +467,24 @@ that statement with these three corrections:
   codegraph prompt hook is disabled on the host. The files still influence any
   agent that reads them. What keeps a guest edit out of the host system is
   that `nhs` and `dhs` build from `~/.nixos-configuration`, which is not
-  shared. A guest change reaches the host only through commit, push, and pull,
-  which means through review. Review is the control.
+  shared. A guest change reaches the host system only through commit, push,
+  and pull, which means through review. Review is the control for the system.
+
+  A host *process* in the workspace gets no such review: it reads the working
+  tree, uncommitted edits included. Two host-only guards cover this, and the
+  guest has neither:
+  - **`git` wrapper** (`terminal.git.nix`). Repo `.git/config` outranks the
+    global `core.hooksPath`, and keys such as `core.fsmonitor` run a command
+    on a plain `git status`. In repos under `~/workspace` the wrapper refuses
+    to run when repo config sets a key outside its allowlist. `git config`
+    still passes, so the key can be removed.
+  - **`claude` launcher** (`terminal.claude-code.nix`). Before a session in
+    `~/workspace`, it lists `.claude/`, `CLAUDE.md`, `CLAUDE.local.md`, and
+    `.mcp.json` files that are untracked, modified, or ignored, plus any in
+    parent directories up to `~/workspace`, and asks before it starts.
+
+  `AGENT_SANDBOX_GUARD=off` bypasses both. Other harnesses on the host
+  (Codex, OpenCode) have no launcher guard.
 - **With `hostDocker.enable`, the guest is equivalent to the host.** It is not
   sandboxed. Use `guestDocker` instead.
 - **The harness permission list is a usability guard, not a boundary.** Its

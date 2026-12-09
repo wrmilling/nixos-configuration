@@ -108,6 +108,7 @@ in
   # Replace a stale socket left by a previous session so the forwarded
   # gpg-agent socket can bind on reconnect.
   services.openssh.settings.StreamLocalBindUnlink = true;
+  services.openssh.settings.KbdInteractiveAuthentication = false;
 
   # sshd binds the forwarded gpg-agent sockets here; nothing else creates the
   # directory because no local gpg-agent runs in the guest.

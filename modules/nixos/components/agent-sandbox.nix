@@ -214,6 +214,14 @@ in
                     }
                   ];
               };
+
+              # hostfwd connections arrive from the slirp gateway; iptables backend, so -I ahead of the dport 22 accept.
+              networking.firewall.extraCommands = ''
+                iptables -I nixos-fw -p tcp --dport 22 ! -s 10.0.2.2 -j DROP
+              '';
+              networking.firewall.extraStopCommands = ''
+                iptables -D nixos-fw -p tcp --dport 22 ! -s 10.0.2.2 -j DROP 2>/dev/null || true
+              '';
             }
           ]
           ++ lib.optional cfg.hostDocker.enable (

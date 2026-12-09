@@ -410,12 +410,78 @@ let
     };
   };
 
+  # The sandbox guest writes the shared workspace, and Claude Code loads these
+  # files from the working tree at startup; confirm any not in git history.
+  claudeGuard = pkgs.writeShellApplication {
+    name = "claude";
+    runtimeInputs = [
+      pkgs.coreutils
+      config.programs.git.package
+    ];
+    text = ''
+      real=${lib.getExe pkgs.claude-code}
+      [ "''${AGENT_SANDBOX_GUARD:-}" = off ] && exec "$real" "$@"
+      case ''${1:-} in -v | --version | -h | --help) exec "$real" "$@" ;; esac
+
+      ws=$(realpath -m "$HOME/workspace")
+      here=$(realpath -m "$PWD")
+      case $here/ in "$ws"/*) ;; *) exec "$real" "$@" ;; esac
+
+      found=()
+      if top=$(AGENT_SANDBOX_GUARD=off git rev-parse --show-toplevel 2>/dev/null); then
+        if ! status=$(git -C "$top" status --porcelain --ignored=matching --untracked-files=all -- \
+          ':(glob)**/.claude/**' ':(glob)**/CLAUDE.md' ':(glob)**/CLAUDE.local.md' .mcp.json); then
+          echo "claude: git status failed in $top; refusing to start." >&2
+          exit 1
+        fi
+        [ -n "$status" ] && mapfile -t found <<<"$status"
+        d=$(dirname "$top")
+      else
+        d=$here
+      fi
+      while :; do
+        for n in .claude CLAUDE.md CLAUDE.local.md .mcp.json; do
+          [ -e "$d/$n" ] && found+=("$d/$n")
+        done
+        [ "$d" = "$ws" ] || [ "$d" = / ] && break
+        d=$(dirname "$d")
+      done
+
+      if [ "''${#found[@]}" -gt 0 ]; then
+        echo "claude: agent files in the workspace that git history does not account for:" >&2
+        printf '  %s\n' "''${found[@]}" >&2
+        if [ -t 0 ] && [ -t 2 ]; then
+          read -r -p "Start anyway? [y/N] " ans
+          case $ans in [yY]*) ;; *) exit 1 ;; esac
+        else
+          echo "Rerun with AGENT_SANDBOX_GUARD=off to start anyway." >&2
+          exit 1
+        fi
+      fi
+      exec "$real" "$@"
+    '';
+  };
+
+  claudePackage =
+    if config.modules.homeType.agentSandbox.enable then
+      pkgs.claude-code
+    else
+      pkgs.symlinkJoin {
+        name = "claude-code-guarded-${pkgs.claude-code.version}";
+        inherit (pkgs.claude-code) version meta;
+        paths = [ pkgs.claude-code ];
+        postBuild = ''
+          rm $out/bin/claude
+          ln -s ${lib.getExe claudeGuard} $out/bin/claude
+        '';
+      };
+
   # zclaude: launches Claude Code against z.ai's Anthropic-compatible endpoint
   # using GLM models.
   zclaudePackage = pkgs.writeShellApplication {
     name = "zclaude";
     runtimeInputs = [
-      pkgs.claude-code
+      claudePackage
       pkgs.coreutils
     ];
     text = ''
@@ -444,7 +510,7 @@ let
   oclaudePackage = pkgs.writeShellApplication {
     name = "oclaude";
     runtimeInputs = [
-      pkgs.claude-code
+      claudePackage
       pkgs.coreutils
     ];
     text = ''
@@ -588,7 +654,7 @@ in
       enable = true;
       # Package provided via the sadjow/claude-code-nix overlay (keeps in sync
       # with upstream releases without needing nixpkgs PRs).
-      package = pkgs.claude-code;
+      package = claudePackage;
 
       settings =
         cfg.extraSettings
