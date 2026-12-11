@@ -1,8 +1,8 @@
 {
-  "version": "5.1.1",
+  "version": "5.2.0",
   "hashes": {
-    "manifest": "sha256-NsvwRentdEPYeatxyI/ULzIYVxnu5BJRrXGn+NA4eJM=",
-    "main": "sha256-d+dBSKtHl2ImOL/WR0enpkPeKC4imLeSr+9V3LQGpDg=",
-    "styles": "sha256-QeZvdFSGSLo7E7MAgV7pcjG4B5uwYEmAOJIiuzeEKX8="
+    "manifest": "sha256-kTnWhiC7i2n2LypMQdfuezU6CqASXBgEczDjgIDwwGI=",
+    "main": "sha256-to9ajy2t9FrPK9Q4iChwa0oC1DxM7RyEMkyrwOQZetk=",
+    "styles": "sha256-PIP1/4svenctdOxwnpw0bXR+eZp+qmaD+405lQCXPN8="
   }
 }
