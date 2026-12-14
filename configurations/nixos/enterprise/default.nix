@@ -43,6 +43,7 @@
       ];
     };
     nixos.development.enable = true;
+    nixos.dictation.enable = true;
     nixos.dockerRootless.enable = true;
     nixos.gaming.enable = true;
     nixos.starCitizen.enable = true;

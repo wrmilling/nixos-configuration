@@ -9,6 +9,7 @@ in
 {
   imports = [
     ../nixos/components/terminal.nix
+    ../nixos/components/dictation.nix
     ../nixos/components/k8s-utils.nix
   ];
 

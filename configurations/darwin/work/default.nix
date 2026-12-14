@@ -13,6 +13,7 @@
   modules = {
     darwin.work.enable = true;
     darwin.linuxBuilder.enable = true;
+    nixos.dictation.enable = true;
     darwin.agentSandbox = {
       enable = true;
       hostDocker.enable = false;
