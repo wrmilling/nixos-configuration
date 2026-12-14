@@ -476,60 +476,181 @@ let
         '';
       };
 
-  # zclaude: launches Claude Code against z.ai's Anthropic-compatible endpoint
-  # using GLM models.
-  zclaudePackage = pkgs.writeShellApplication {
-    name = "zclaude";
-    runtimeInputs = [
-      claudePackage
-      pkgs.coreutils
-    ];
-    text = ''
-      keyfile=${lib.escapeShellArg (toString cfg.providers.z-ai.apiKeyFile)}
-      if [ ! -r "$keyfile" ]; then
-        echo "zclaude: z.ai API key not readable at $keyfile" >&2
-        echo "zclaude: ensure sops-nix is active and the providers/z-ai/apiKey secret is configured." >&2
-        exit 1
-      fi
+  # Launches Claude Code against a third-party Anthropic-compatible endpoint;
+  # --pick chooses each model class in a TUI first.
+  mkProviderClaude =
+    {
+      name,
+      provider,
+      keyFile,
+      secret,
+      defaults,
+      # Shell snippet printing id<TAB>context<TAB>label lines.
+      listModels,
+      # Shell snippet exporting auth/endpoint vars from $key.
+      env,
+    }:
+    pkgs.writeShellApplication {
+      inherit name;
+      runtimeInputs = [
+        claudePackage
+        pkgs.coreutils
+        pkgs.curl
+        pkgs.gawk
+        pkgs.gum
+        pkgs.jq
+      ];
+      text = ''
+        opus=${defaults.opus}
+        sonnet=${defaults.sonnet}
+        haiku=${defaults.haiku}
+        subagent=${defaults.subagent}
 
-      ANTHROPIC_AUTH_TOKEN="$(cat "$keyfile")"
-      export ANTHROPIC_AUTH_TOKEN
+        pick=0
+        passthru=0
+        for arg do
+          shift
+          if [ "$passthru" = 1 ]; then
+            set -- "$@" "$arg"
+            continue
+          fi
+          case "$arg" in
+            --) passthru=1 ;;
+            --pick) pick=1 ;;
+            -h | --help)
+              cat <<EOF
+        Usage: ${name} [--pick] [claude args...]
+
+        Launch Claude Code against ${provider}.
+
+          --pick     choose the opus/sonnet/haiku/subagent models in a TUI before starting
+          -h, --help show this help (claude's own help: ${name} -- --help)
+
+        Defaults: opus=$opus sonnet=$sonnet haiku=$haiku subagent=$subagent
+        EOF
+              exit 0
+              ;;
+            *) set -- "$@" "$arg" ;;
+          esac
+        done
+
+        keyfile=${lib.escapeShellArg (toString keyFile)}
+        if [ ! -r "$keyfile" ]; then
+          echo "${name}: ${provider} API key not readable at $keyfile" >&2
+          echo "${name}: ensure sops-nix is active and the ${secret} secret is configured." >&2
+          exit 1
+        fi
+
+        list_models() {
+          ${listModels}
+        }
+
+        models=""
+        if [ "$pick" = 1 ]; then
+          if [ ! -t 0 ] || [ ! -t 1 ]; then
+            echo "${name}: --pick needs an interactive terminal" >&2
+            exit 1
+          fi
+          models="$(list_models || true)"
+          if [ -z "$models" ]; then
+            echo "${name}: could not get the ${provider} model list" >&2
+            exit 1
+          fi
+        fi
+
+        choose_model() {
+          local picked
+          picked="$(printf '%s\n' "$models" \
+            | awk -F'\t' '{ printf "%-28s %s\n", $1, $3 }' \
+            | gum filter --header "$1 model (current: $2)" --placeholder "search models…" \
+            | awk '{ print $1 }')" || true
+          printf '%s' "''${picked:-$2}"
+        }
+
+        while [ "$pick" = 1 ]; do
+          choice="$(gum choose --header "${name} models — pick a class to change" \
+            "opus      $opus" "sonnet    $sonnet" "haiku     $haiku" "subagent  $subagent" "▶ start")" || exit 130
+          case "$choice" in
+            opus*) opus="$(choose_model opus "$opus")" ;;
+            sonnet*) sonnet="$(choose_model sonnet "$sonnet")" ;;
+            haiku*) haiku="$(choose_model haiku "$haiku")" ;;
+            subagent*) subagent="$(choose_model subagent "$subagent")" ;;
+            *) break ;;
+          esac
+        done
+
+        # Claude Code's [1m] suffix unlocks a 1M context window.
+        long() {
+          local ctx
+          ctx="$(printf '%s\n' "$models" | awk -F'\t' -v id="$1" '$1 == id { print $2 }')"
+          if [ -z "$ctx" ] || [ "$ctx" -ge 1000000 ]; then
+            printf '%s[1m]' "$1"
+          else
+            printf '%s' "$1"
+          fi
+        }
+
+        key="$(cat "$keyfile")"
+        ${env}
+        ANTHROPIC_DEFAULT_OPUS_MODEL="$(long "$opus")"
+        ANTHROPIC_DEFAULT_SONNET_MODEL="$(long "$sonnet")"
+        ANTHROPIC_DEFAULT_HAIKU_MODEL="$haiku"
+        CLAUDE_CODE_SUBAGENT_MODEL="$(long "$subagent")"
+        export ANTHROPIC_DEFAULT_OPUS_MODEL ANTHROPIC_DEFAULT_SONNET_MODEL
+        export ANTHROPIC_DEFAULT_HAIKU_MODEL CLAUDE_CODE_SUBAGENT_MODEL
+
+        exec claude "$@"
+      '';
+    };
+
+  zclaudePackage = mkProviderClaude {
+    name = "zclaude";
+    provider = "z.ai";
+    keyFile = cfg.providers.z-ai.apiKeyFile;
+    secret = "providers/z-ai/apiKey";
+    defaults = {
+      opus = "glm-5.4";
+      sonnet = "glm-5.4";
+      haiku = "glm-5.3-flash";
+      subagent = "glm-5.3-flash";
+    };
+    # Credits are per-token plan multipliers (input/output).
+    listModels = ''
+      printf '%s\t%s\t%s\n' \
+        glm-5.4 1000000 "GLM-5.4 · 4.6/16 credits in/out" \
+        glm-5.3 1000000 "GLM-5.3 · 6.9/24 credits in/out" \
+        glm-5.3-flash 1000000 "GLM-5.3-Flash · 1.15/4 credits in/out"
+    '';
+    env = ''
+      export ANTHROPIC_AUTH_TOKEN="$key"
       export ANTHROPIC_BASE_URL="https://api.z.ai/api/anthropic"
       export API_TIMEOUT_MS="3000000"
-      export ANTHROPIC_DEFAULT_OPUS_MODEL="glm-5.3[1m]"
-      export ANTHROPIC_DEFAULT_SONNET_MODEL="glm-5.3-flash[1m]"
-      export ANTHROPIC_DEFAULT_HAIKU_MODEL="glm-5.3-flash"
-      export CLAUDE_CODE_SUBAGENT_MODEL="glm-5.3-flash[1m]"
-
-      exec claude "$@"
     '';
   };
 
-  # oclaude: launches Claude Code against OpenCode Go's Anthropic-compatible
-  # endpoint.
-  oclaudePackage = pkgs.writeShellApplication {
+  oclaudePackage = mkProviderClaude {
     name = "oclaude";
-    runtimeInputs = [
-      claudePackage
-      pkgs.coreutils
-    ];
-    text = ''
-      keyfile=${lib.escapeShellArg (toString cfg.providers.opencode-go.apiKeyFile)}
-      if [ ! -r "$keyfile" ]; then
-        echo "oclaude: OpenCode Go API key not readable at $keyfile" >&2
-        echo "oclaude: ensure sops-nix is active and the providers/opencode-go/apiKey secret is configured." >&2
-        exit 1
-      fi
-
-      ANTHROPIC_API_KEY="$(cat "$keyfile")"
-      export ANTHROPIC_API_KEY
+    provider = "OpenCode Go";
+    keyFile = cfg.providers.opencode-go.apiKeyFile;
+    secret = "providers/opencode-go/apiKey";
+    defaults = {
+      opus = "kimi-k3.1-pro";
+      sonnet = "deepseek-v4.1-flash";
+      haiku = "glm-5.3";
+      subagent = "deepseek-v4.1-flash";
+    };
+    # Free/contributor models 403 outside OpenCode.
+    listModels = ''
+      curl -fsS --max-time 10 https://opencode.ai/inference/go/v1/models | jq -r '
+        .data[]
+        | select(.type == "chat" and .go.monthly_usage.go != null)
+        | [.id, .limit.context,
+           "\(.name) · \(.go.monthly_usage.go) units/mo · \(.limit.context / 1000 | floor)k ctx"]
+        | @tsv'
+    '';
+    env = ''
+      export ANTHROPIC_API_KEY="$key"
       export ANTHROPIC_BASE_URL="https://opencode.ai/zen/go/"
-      export ANTHROPIC_DEFAULT_OPUS_MODEL="minimax-m3[1m]"
-      export ANTHROPIC_DEFAULT_SONNET_MODEL="minimax-m3[1m]"
-      export ANTHROPIC_DEFAULT_HAIKU_MODEL="minimax-m3"
-      export CLAUDE_CODE_SUBAGENT_MODEL="minimax-m3[1m]"
-
-      exec claude "$@"
     '';
   };
 in
