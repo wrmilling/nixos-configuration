@@ -33,6 +33,7 @@
 
   boot.initrd.luks.devices."cryptroot" = {
     device = "/dev/disk/by-uuid/2b28d733-0bfe-49f0-85db-ac47a8fd0786";
+    allowDiscards = true;
     crypttabExtraOpts = [
       "tpm2-device=auto"
       "tpm2-measure-pcr=yes"

@@ -27,6 +27,7 @@
 
   boot.initrd.luks.devices."cryptroot".device =
     "/dev/disk/by-uuid/3645d7ff-fce0-4a89-816e-c24a1ed84d5f";
+  boot.initrd.luks.devices."cryptroot".allowDiscards = true;
 
   fileSystems."/boot" = {
     device = "/dev/disk/by-uuid/1A3B-9F79";
