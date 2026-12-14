@@ -47,6 +47,7 @@
       ];
     };
     nixos.development.enable = true;
+    nixos.dictation.enable = true;
     nixos.dockerRootless.enable = true;
     nixos.flipper.enable = true;
     # nixos.fusion360.enable = true;
