@@ -24,6 +24,27 @@ in
       pkgs.onedrivegui
     ];
 
+    # OneDriveGUI writes this file itself with the absolute store path of the build that was
+    # running, and never refreshes it while it exists, so autostart kept launching a stale GUI
+    # (and the stale onedrive client baked into its PATH) across switches. Own it here so every
+    # generation points at the current build; the GUI sees it present and leaves it alone.
+    xdg.configFile."autostart/OneDriveGUI.desktop" = {
+      force = true;
+      text = ''
+        [Desktop Entry]
+        Type=Application
+        Version=1.0
+        Name=OneDriveGUI
+        Comment=A simple GUI for OneDrive Linux client
+        Exec=${lib.getExe pkgs.onedrivegui}
+        Icon=OneDriveGUI
+        Terminal=false
+        Categories=Network;Office;
+        StartupNotify=false
+        Hidden=false
+      '';
+    };
+
     # Drop-in for the unit systemd-xdg-autostart-generator creates from OneDriveGUI.desktop.
     # The onedrive client can balloon to ~16G after suspend/resume with a broken network.
     xdg.configFile."systemd/user/app-OneDriveGUI@autostart.service.d/memory-cap.conf" = {
