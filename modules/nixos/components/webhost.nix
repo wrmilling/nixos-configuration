@@ -21,6 +21,7 @@ in
     services.nginx.enable = true;
     security.acme.acceptTerms = true;
     security.acme.defaults.email = "admin@${domain}";
+    security.acme.defaults.keyType = "ec384";
     services.nginx.virtualHosts."${hostname}.${domain}" = {
       forceSSL = true;
       enableACME = true;

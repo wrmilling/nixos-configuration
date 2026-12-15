@@ -55,6 +55,7 @@
   ];
   security.acme.acceptTerms = true;
   security.acme.defaults.email = "admin@${secrets.hosts.common.p_domain}";
+  security.acme.defaults.keyType = "ec384";
 
   services = {
     headscale = {
