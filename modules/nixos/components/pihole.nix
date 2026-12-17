@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   ...
 }:
 let
@@ -81,6 +82,8 @@ in
         round_robin_upstreams = 1;
         tls_authentication = "GETDNS_AUTHENTICATION_REQUIRED";
         tls_query_padding_blocksize = 128;
+        tls_backoff_time = 30;
+        tls_connection_retries = 5;
         upstream_recursive_servers = [
           {
             address_data = "1.1.1.1";
@@ -99,6 +102,26 @@ in
             # }];
           }
         ];
+      };
+    };
+
+    # getdns can wedge with all upstreams marked dead and never retry them
+    systemd.services.stubby-healthcheck = {
+      description = "Restart stubby when it stops resolving";
+      serviceConfig.Type = "oneshot";
+      script = ''
+        if [ -z "$(${pkgs.dnsutils}/bin/dig +short +time=3 +tries=3 @127.0.0.1 -p 5353 cloudflare.com A)" ]; then
+          echo "stubby failed to resolve, restarting"
+          systemctl restart stubby.service
+        fi
+      '';
+    };
+
+    systemd.timers.stubby-healthcheck = {
+      wantedBy = [ "timers.target" ];
+      timerConfig = {
+        OnBootSec = "5min";
+        OnUnitActiveSec = "5min";
       };
     };
   };
