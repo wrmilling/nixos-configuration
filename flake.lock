@@ -370,11 +370,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1794657966,
-        "narHash": "sha256-Yb47Gb1KlSGsedQuAqdDz/NNr9goz9PI+uCBDybN9Cs=",
+        "lastModified": 1797774781,
+        "narHash": "sha256-NVM0Q9lDpRPsT+XrKWGMcDbxLaxtixefMrGPk6xVndc=",
         "owner": "nix-community",
         "repo": "lanzaboote",
-        "rev": "69c7f74b872aae4f360bdd0050106e0fddfed7aa",
+        "rev": "0600f629bf7ab7443b78f9bef39060cc8de61ce5",
         "type": "github"
       },
       "original": {
@@ -565,11 +565,11 @@
     },
     "nixpkgs-unstable-small": {
       "locked": {
-        "lastModified": 1797663613,
-        "narHash": "sha256-K8+2X2oMky7NQnEVTTf+t1ciQ5ba9Kt/RACib4AtS/g=",
-        "rev": "65f9a5f6d425dbe305d68d05b38ed47e2d852511",
+        "lastModified": 1797780678,
+        "narHash": "sha256-bYK7zORW68bG4Ck1FufeAWGhsuhBZThMrmeOvUVCs5g=",
+        "rev": "de52ceba598cb0d952d4f712aa23b8b0f3dff8b2",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/unstable-small/nixos-27.05pre1145491.65f9a5f6d425/nixexprs.tar.zst"
+        "url": "https://releases.nixos.org/nixos/unstable-small/nixos-27.05pre1146356.de52ceba598c/nixexprs.tar.zst"
       },
       "original": {
         "type": "tarball",
@@ -588,11 +588,11 @@
         "treefmt-nix": "treefmt-nix_2"
       },
       "locked": {
-        "lastModified": 1797652764,
-        "narHash": "sha256-1gI/J4uiXSlzDcJKcg1wajt7lac4Ziuma6p0j167IjQ=",
+        "lastModified": 1797738460,
+        "narHash": "sha256-Z7d9cQ/3Ik3l9MY2aORdu9yc55U133hH0r00kJrUz5c=",
         "owner": "nix-community",
         "repo": "nixpkgs-xr",
-        "rev": "f72ffdfe1fb795b19e9f3051364ce1523cb879d4",
+        "rev": "ae2c1ccde14148e2a7d00877d80d8c09da246eda",
         "type": "github"
       },
       "original": {
@@ -724,11 +724,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796436265,
-        "narHash": "sha256-FvrkC+tXHYwaAMUzBfKDwbQIvxBHfwhRmUEOt8Tr8gc=",
+        "lastModified": 1796704025,
+        "narHash": "sha256-aE8NIdGrZ/b9c6htSyYU7kl9tEXyLayCduCYMewX1Yw=",
         "owner": "Mic92",
         "repo": "sops-nix",
-        "rev": "c60841d57ffe90c58b845298e873b63cca15afdd",
+        "rev": "031cadb3ecf121a36c6808fd920bc7475e4215e7",
         "type": "github"
       },
       "original": {
