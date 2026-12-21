@@ -283,11 +283,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797081500,
-        "narHash": "sha256-9IrIkP24q8lL2Qz/8d5hYRzlhDS9XdkPXGpvbwTc368=",
+        "lastModified": 1797885235,
+        "narHash": "sha256-cTXYf3vrET1tdazd6alHm7/BD+uv3P1EQyZPnpH+RC4=",
         "owner": "NixOS",
         "repo": "nixos-hardware",
-        "rev": "30df15cf202a5afb53eb10139ae6b8dc7ab2c920",
+        "rev": "a0cca0b566343d6e5c76ad8c1a1b1e768b72b5cb",
         "type": "github"
       },
       "original": {
@@ -482,7 +482,7 @@
         "narHash": "sha256-vaHcLEvJYSWZxA8JACbMyoInlrige/XJbC8mJBsitds=",
         "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1143916.23bf3288d87f/nixexprs.tar.zst?lastModified=1797460341&rev=23bf3288d87fd6d46b0f2ef6e7050b770839f5d6"
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1143916.23bf3288d87f/nixexprs.tar.zst"
       },
       "original": {
         "type": "tarball",
@@ -556,7 +556,7 @@
         "narHash": "sha256-1nw/5WETlxksvE+mS0nFXz0+0ehvfzJdO2rwKKTZ+3M=",
         "rev": "9412c2842aee838d1bcee360844529da829c1c21",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/26.05/nixos-26.05.16188.9412c2842aee/nixexprs.tar.zst?lastModified=1797783218&rev=9412c2842aee838d1bcee360844529da829c1c21"
+        "url": "https://releases.nixos.org/nixos/26.05/nixos-26.05.16188.9412c2842aee/nixexprs.tar.zst"
       },
       "original": {
         "type": "tarball",
@@ -569,7 +569,7 @@
         "narHash": "sha256-e9QfsTMk8VX5SSHrbWF0R1bLp8v+M5KRfyAlbUY+f+E=",
         "rev": "60de194ac424df6c3e05d66179667dc3e57ce838",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/unstable-small/nixos-27.05pre1146866.60de194ac424/nixexprs.tar.zst?lastModified=1797842711&rev=60de194ac424df6c3e05d66179667dc3e57ce838"
+        "url": "https://releases.nixos.org/nixos/unstable-small/nixos-27.05pre1146866.60de194ac424/nixexprs.tar.zst"
       },
       "original": {
         "type": "tarball",
