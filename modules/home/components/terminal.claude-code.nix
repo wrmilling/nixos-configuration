@@ -125,9 +125,10 @@ let
       [ -z "$pct" ] && pct=0
 
       CLAUDE_MODEL=$(printf '%s' "$payload" | jq -r '.model.display_name // .model.id // ""')
+      CLAUDE_EFFORT=$(printf '%s' "$payload" | jq -r '.effort.level // "" | if . == "medium" then "Med" else (.[:1] | ascii_upcase) + .[1:] end')
       CLAUDE_OUTPUT_STYLE=$(printf '%s' "$payload" | jq -r '.output_style.name // ""')
       CLAUDE_VERSION=$(printf '%s' "$payload" | jq -r '.version // ""')
-      export CLAUDE_MODEL CLAUDE_OUTPUT_STYLE CLAUDE_VERSION
+      export CLAUDE_MODEL CLAUDE_EFFORT CLAUDE_OUTPUT_STYLE CLAUDE_VERSION
       export CLAUDE_CTX_PCT="$pct"
 
       filled=$(( pct / 10 ))
@@ -266,7 +267,7 @@ let
     custom = {
       model = {
         when = ''[ -n "$CLAUDE_MODEL" ]'';
-        command = ''printf '%s' "$CLAUDE_MODEL"'';
+        command = ''printf '%s' "$CLAUDE_MODEL''${CLAUDE_EFFORT:+ ($CLAUDE_EFFORT)}"'';
         format = "[🤖 $output]($style) ";
         style = "bold cyan";
         shell = [
