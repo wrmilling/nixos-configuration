@@ -119,6 +119,7 @@ in
             ''}"
           ];
           env.KUBECONFIG = "${homeDir}/.kube/config";
+          packages = [ pkgs.kubernetes-mcp-server ];
           claudePermissions = map (tool: "mcp__kubernetes__${tool}") [
             "configuration_contexts_list"
             "configuration_view"
@@ -145,6 +146,7 @@ in
             "--read-only"
           ];
           env.KUBECONFIG = "${homeDir}/.kube/config";
+          packages = [ pkgs.flux-operator-mcp ];
           claudePermissions = [ "mcp__flux" ];
         };
 
