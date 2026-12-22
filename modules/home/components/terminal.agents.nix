@@ -112,7 +112,12 @@ in
 
         kubernetes = {
           command = lib.getExe pkgs.kubernetes-mcp-server;
-          args = [ "--read-only" ];
+          args = [
+            "--config"
+            "${pkgs.writeText "kubernetes-mcp-server.toml" ''
+              read_only = true
+            ''}"
+          ];
           env.KUBECONFIG = "${homeDir}/.kube/config";
           claudePermissions = map (tool: "mcp__kubernetes__${tool}") [
             "configuration_contexts_list"
