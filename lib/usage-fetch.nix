@@ -5,7 +5,7 @@
   # Bash library sourced by statusline scripts. Exposes
   # `fetch_provider_usage`, `fetch_zclaude_usage`, `fetch_oclaude_usage`.
   #
-  # Callers (the Claude Code statusline, the maki Lua plugin shim) pass a
+  # The caller (the Claude Code statusline) passes a
   # keyfile path; when the keyfile is empty or unreadable the function falls
   # back to env vars already set by the wrapper (ZHIPU_API_KEY,
   # OPENCODE_API_KEY, OPENAI_API_KEY). Cached for 1800s, with a background

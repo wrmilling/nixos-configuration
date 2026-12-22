@@ -15,7 +15,6 @@ rec {
   shiftleft-sl = pkgs.callPackage ./shiftleft-sl { };
   wizcli = pkgs.callPackage ./wizcli { };
   m5burner = pkgs.callPackage ./m5burner { };
-  maki = pkgs.callPackage ./maki { };
   onedrive = pkgs.callPackage ./onedrive { };
   xr-video-player = pkgs.callPackage ./xr-video-player { };
   fusion360 = pkgs.callPackage ./fusion360 { };

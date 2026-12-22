@@ -164,13 +164,13 @@ in
     providers = {
       z-ai.enable = lib.mkEnableOption ''
         the z.ai provider for every harness in the guest (zclaude, zcodex,
-        OpenCode's zai-coding-plan, maki). Requires the host to share its
+        OpenCode's zai-coding-plan). Requires the host to share its
         z.ai key -- see modules/home/personal.nix.
       '';
 
       opencode-go.enable = lib.mkEnableOption ''
         the OpenCode Go provider for every harness in the guest (oclaude,
-        ocodex, OpenCode's opencode-go, maki). Requires the host to share its
+        ocodex, OpenCode's opencode-go). Requires the host to share its
         OpenCode Go key -- see modules/home/personal.nix.
       '';
     };
@@ -201,7 +201,6 @@ in
         home.terminal.claude-code.enable = true;
         home.terminal.codex.enable = true;
         home.terminal.opencode.enable = true;
-        home.terminal.maki.enable = true;
       };
 
       # The remote end of a host Herdr app's `hc machine add --via 'agent-sandbox via'`.
@@ -318,7 +317,6 @@ in
         claude-code.providers.z-ai.apiKeyFile = zAiKey;
         codex.providers.z-ai.apiKeyFile = zAiKey;
         opencode.providers.z-ai.apiKeyFile = zAiKey;
-        maki.providers.z-ai.apiKeyFile = zAiKey;
       };
     })
 
@@ -327,7 +325,6 @@ in
         claude-code.providers.opencode-go.apiKeyFile = opencodeGoKey;
         codex.providers.opencode-go.apiKeyFile = opencodeGoKey;
         opencode.providers.opencode-go.apiKeyFile = opencodeGoKey;
-        maki.providers.opencode-go.apiKeyFile = opencodeGoKey;
       };
     })
   ];

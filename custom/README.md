@@ -15,7 +15,6 @@ Definition of custom packages which are generally not yet available in upstream 
 - [shiftleft-sl](pkgs/shiftleft-sl) — ShiftLeft CLI for code security analysis.
 - [wizcli](pkgs/wizcli) — Wiz CLI for scanning and interacting with the Wiz platform.
 - [m5burner](pkgs/m5burner) — M5Stack firmware burning tool.
-- [maki](pkgs/maki) — AI coding agent extendable by neovim-like Lua plugins (tontinton/maki).
 - [onedrive](pkgs/onedrive) — OneDrive client from upstream master, shadowing nixpkgs for the monitor-mode memory fix (#3954) until a release past 2.5.12 lands in nixpkgs.
 - [xr-video-player](pkgs/xr-video-player) — OpenXR/Wayland VR video player, built from git (no upstream releases yet).
 - [fusion360](pkgs/fusion360) — Launcher that sets up a Wine/DXVK prefix and installs Autodesk Fusion 360 (proprietary, Windows-only) from Autodesk's own installer on first run; no upstream binary is fetched or pinned by Nix, so there is no `update.sh`.

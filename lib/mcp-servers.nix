@@ -43,12 +43,4 @@ in
     command = [ s.command ] ++ s.args;
     environment = s.env;
   }) servers;
-
-  # Shape used in the `[mcp.<name>]` sections of `~/.config/maki/mcp.toml`.
-  # Maki stores `command` as an array (program + args) and env under
-  # `environment`. Empty env maps are omitted.
-  maki = lib.mapAttrs (
-    _: s:
-    { command = [ s.command ] ++ s.args; } // lib.optionalAttrs (s.env != { }) { environment = s.env; }
-  ) servers;
 }

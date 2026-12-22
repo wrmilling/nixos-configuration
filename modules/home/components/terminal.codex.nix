@@ -252,7 +252,11 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    home.packages = lib.optional zAiEnable zcodexPackage ++ lib.optional opencodeGoEnable ocodexPackage;
+    home.packages = [
+      pkgs.codex
+    ]
+    ++ lib.optional zAiEnable zcodexPackage
+    ++ lib.optional opencodeGoEnable ocodexPackage;
 
     modules.home.scripts.zfr.enable = lib.mkIf zAiEnable true;
     modules.home.scripts.ofr.enable = lib.mkIf opencodeGoEnable true;

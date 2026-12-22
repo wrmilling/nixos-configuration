@@ -9,13 +9,9 @@ let
   terminal = config.modules.home.terminal;
   homeDir = config.home.homeDirectory;
 
-  anyHarness =
-    terminal.claude-code.enable
-    || terminal.codex.enable
-    || terminal.opencode.enable
-    || terminal.maki.enable;
-  # Codex reads only ~/.agents/skills, Claude Code only ~/.claude/skills; OpenCode and maki read both.
-  agentsDirHarnesses = terminal.codex.enable || terminal.opencode.enable || terminal.maki.enable;
+  anyHarness = terminal.claude-code.enable || terminal.codex.enable || terminal.opencode.enable;
+  # Codex reads only ~/.agents/skills, Claude Code only ~/.claude/skills; OpenCode reads both.
+  agentsDirHarnesses = terminal.codex.enable || terminal.opencode.enable;
 
   enabledServers = lib.filterAttrs (_: s: s.enable) cfg.mcpServers;
   enabledValues = lib.attrValues enabledServers;

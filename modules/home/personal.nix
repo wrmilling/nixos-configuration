@@ -93,10 +93,6 @@ in
         enable = true;
         providers = agentProviders;
       };
-      home.terminal.maki = {
-        enable = true;
-        providers = agentProviders;
-      };
       home.graphical.alacritty.enable = true;
       home.graphical.discord.enable = true;
       home.graphical.firefox.enable = true;

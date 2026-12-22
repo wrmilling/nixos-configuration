@@ -98,8 +98,7 @@ let
   # Shared by the statusline: fills the caller's lim5h/lim7d (already-set
   # values win) from a provider's own usage API, since only Claude's native
   # endpoint reports rate_limits in the session payload. See
-  # lib/usage-fetch.nix for the bash implementation; the same script is
-  # reused by the maki statusline plugin.
+  # lib/usage-fetch.nix for the bash implementation.
   usageLib = import ../../../lib/usage-fetch.nix { inherit pkgs; };
 
   statuslinePackage = pkgs.writeShellApplication {
