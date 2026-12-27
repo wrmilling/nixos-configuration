@@ -27,7 +27,12 @@
       }).claude-desktop;
   };
 
-  modifications = final: prev: { };
+  modifications = final: _prev: {
+    # Drop once nixpkgs includes https://github.com/NixOS/nixpkgs/pull/607236
+    unar = final.unstable-small.unar;
+    # Drop once nixpkgs includes https://github.com/NixOS/nixpkgs/pull/607930
+    uefi-firmware-parser = final.python3Packages.toPythonApplication final.python3Packages.uefi-firmware;
+  };
 
   # When applied, the stable nixpkgs set (declared in the flake inputs) will
   # be accessible through 'pkgs.stable'
