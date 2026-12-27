@@ -21,6 +21,7 @@
       enable = true;
       vcpu = 6;
       memoryMB = 12288;
+      diskSizeMB = 65536;
       sessionSync.profile = "personal";
       extraShares = [
         {
