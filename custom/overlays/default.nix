@@ -27,11 +27,20 @@
       }).claude-desktop;
   };
 
-  modifications = final: _prev: {
+  modifications = final: prev: {
     # Drop once nixpkgs includes https://github.com/NixOS/nixpkgs/pull/607236
     unar = final.unstable-small.unar;
     # Drop once nixpkgs includes https://github.com/NixOS/nixpkgs/pull/607930
     uefi-firmware-parser = final.python3Packages.toPythonApplication final.python3Packages.uefi-firmware;
+    # Drop once nixpkgs includes https://github.com/NixOS/nixpkgs/pull/607502
+    prusa-slicer = prev.prusa-slicer.overrideAttrs (old: {
+      patches = old.patches ++ [
+        (final.fetchurl {
+          url = "https://raw.githubusercontent.com/NixOS/nixpkgs/0e9c4f5f1d61de3900a7fc1ff9ac738ee1ad79d0/pkgs/by-name/pr/prusa-slicer/fix-clang-warnings.patch";
+          hash = "sha256-VUFsA62U/AjKBAIBfnBmo6BP/r8pmilsWBr/JYmQDjQ=";
+        })
+      ];
+    });
   };
 
   # When applied, the stable nixpkgs set (declared in the flake inputs) will
