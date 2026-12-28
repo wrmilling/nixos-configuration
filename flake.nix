@@ -36,10 +36,6 @@
     claude-code-nix.url = "github:sadjow/claude-code-nix";
     claude-code-nix.inputs.nixpkgs.follows = "nixpkgs";
 
-    # fast-resume TUI (upstream ships and maintains its own nix package)
-    fast-resume.url = "github:angristan/fast-resume";
-    fast-resume.inputs.nixpkgs.follows = "nixpkgs";
-
     # sofka TUI (k9s alternative; upstream ships and maintains its own nix package)
     sofka.url = "github:nklmilojevic/sofka";
     sofka.inputs.nixpkgs.follows = "nixpkgs";
@@ -140,16 +136,13 @@
             let
               pkgs = nixpkgs.legacyPackages.${system};
               # Re-export input packages for the CI binary cache; inputs don't
-              # all cover every system (fast-resume lacks x86_64-darwin).
+              # all cover every system.
               inputPkgs =
                 (lib.optionalAttrs (inputs.sofka.packages ? ${system}) {
                   inherit (inputs.sofka.packages.${system}) sofka;
                 })
                 // (lib.optionalAttrs (inputs.claude-code-nix.packages ? ${system}) {
                   inherit (inputs.claude-code-nix.packages.${system}) claude-code;
-                })
-                // (lib.optionalAttrs (inputs.fast-resume.packages ? ${system}) {
-                  inherit (inputs.fast-resume.packages.${system}) fast-resume;
                 })
                 // (lib.optionalAttrs (inputs.steam-arm64-nix.packages ? ${system}) {
                   inherit (inputs.steam-arm64-nix.packages.${system}) steam-arm64;

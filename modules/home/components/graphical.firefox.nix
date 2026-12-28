@@ -15,9 +15,7 @@ in
   config = lib.mkIf cfg.enable {
     programs.firefox = {
       enable = true;
-      package = pkgs.firefox.override {
-        cfg.nativeMessagingHosts.packages = [ pkgs.plasma6Packages.plasma-browser-integration ];
-      };
+      nativeMessagingHosts = [ pkgs.kdePackages.plasma-browser-integration ];
       configPath = ".mozilla/firefox";
       profiles.winston = {
         id = 0;

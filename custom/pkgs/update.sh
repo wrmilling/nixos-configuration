@@ -9,7 +9,7 @@ Update one (or every) package in custom/pkgs; see custom/README.md and the
 custom-packaging skill for details.
 
   (no args)            update every package
-  <name>               update one package, e.g. codegraph
+  <name>               update one package, e.g. cc9s
   <namespace>/<name>   update one namespaced package, e.g. obsidianPlugins/dataview
   --list               print discovered package names, one per line; update nothing
   --matrix             print [{package, system}, ...] JSON for the CI update

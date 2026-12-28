@@ -1,8 +1,6 @@
 {
   config,
   lib,
-  pkgs,
-  inputs,
   ...
 }:
 let
@@ -25,11 +23,6 @@ in
     nix.linux-builder = {
       enable = true;
       systems = [ "aarch64-linux" ];
-
-      # unstable puts qemu-vm shares on virtiofsd, which has no Darwin build, so
-      # eval breaks until the revert lands. NixOS/nixpkgs#552774, #562444.
-      package =
-        inputs.nixpkgs-stable.legacyPackages.${pkgs.stdenv.hostPlatform.system}.darwin.linux-builder;
 
       # The qcow2 only grows and in-guest auto-GC fires too late; the size-capped
       # wipe below bounds it without refetching the store on every restart.

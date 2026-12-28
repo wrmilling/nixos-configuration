@@ -10,7 +10,6 @@ Definition of custom packages which are generally not yet available in upstream 
 - [flux-operator-mcp](pkgs/flux-operator-mcp) — MCP server for FluxCD GitOps cluster management.
 - [herdr-core](pkgs/herdr-core) — Server and CLI (`hc`) behind the Herdr desktop app; on the agent-sandbox guest so a host app can add it as a machine.
 - [herdr-app](pkgs/herdr-app) — Herdr desktop app for Linux, from upstream's prebuilt release tarball (the app's self-update stays off).
-- [codegraph](pkgs/codegraph) — Local code knowledge graph MCP server for AI coding agents (tracked ahead of the nixpkgs-provided version).
 - [rea](pkgs/rea) — Reverse-engineering MCP server and CLI for coding agents; passthru carries the JADX jar and pinned pwntools Python it expects.
 - [shiftleft-sl](pkgs/shiftleft-sl) — ShiftLeft CLI for code security analysis.
 - [wizcli](pkgs/wizcli) — Wiz CLI for scanning and interacting with the Wiz platform.
@@ -31,7 +30,7 @@ Definition of custom packages which are generally not yet available in upstream 
 
 ```sh
 custom/pkgs/update.sh                        # update every package
-custom/pkgs/update.sh <name>                 # update one, e.g. codegraph, slides-git, m5burner
+custom/pkgs/update.sh <name>                 # update one, e.g. cc9s, slides-git, m5burner
 custom/pkgs/update.sh obsidianPlugins/<name> # update one plugin under a namespace, e.g. obsidianPlugins/dataview
 ```
 
@@ -45,7 +44,6 @@ The `custom/overlays` directory provides Nix overlays that are applied to the fl
 - `additions` — Adds the repository's custom packages from `custom/pkgs` into the final package set (`pkgs`).
 - `claude-code` — Exposes `pkgs.claude-code` from the `claude-code-nix` flake input. Kept separate from `additions` so it can be selectively applied to home-manager configs without touching NixOS hosts.
 - `claude-desktop` — Exposes `pkgs.claude-desktop` from the `nixpkgs-claude-desktop` flake input (allowUnfree).
-- `fast-resume` — Exposes `pkgs.fast-resume` from the `fast-resume` flake's own `packages.<system>.default` (no overlays output upstream).
 - `modifications` — Patches and overrides of existing packages (currently empty).
 - `stable-packages` — Makes a stable `nixpkgs` set available as `pkgs.stable` (configured with `allowUnfree = true`).
 - `unstable-small-packages` — Makes the `nixpkgs-unstable-small` set available as `pkgs.unstable-small` (configured with `allowUnfree = true`).

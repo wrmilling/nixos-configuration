@@ -13,12 +13,6 @@
   # configurations without touching NixOS hosts.
   claude-code = inputs.claude-code-nix.overlays.default;
 
-  # Provides pkgs.fast-resume from the angristan/fast-resume flake's own
-  # package output (no overlays output upstream, unlike claude-code-nix).
-  fast-resume = final: _prev: {
-    fast-resume = inputs.fast-resume.packages.${final.stdenv.hostPlatform.system}.default;
-  };
-
   claude-desktop = final: _prev: {
     claude-desktop =
       (import inputs.nixpkgs-claude-desktop {
@@ -28,6 +22,8 @@
   };
 
   modifications = final: prev: {
+    # Drop once nixpkgs' codegraph stops using Node 26, which it refuses to run on
+    codegraph = prev.codegraph.override { nodejs-slim = final.nodejs-slim_24; };
     # Drop once the nixpkgs pname matches the dist metadata (onedrive-gui)
     onedrivegui = prev.onedrivegui.overridePythonAttrs { pname = "onedrive-gui"; };
     # Drop once nixpkgs includes https://github.com/NixOS/nixpkgs/pull/607930

@@ -159,7 +159,7 @@ Two helpers take the platform difference as an argument:
     stays there. The module prepends a check to the launchd `script` that
     deletes the qcow2 at daemon start once it exceeds 75% of `diskSize`. The
     check is darwin-side, so it is not an aarch64-linux build. `ephemeral`
-    wiped on every start, meaning every reboot and every nixpkgs-stable
+    wiped on every start, meaning every reboot and every nixpkgs
     bump, and each wipe forced the builder to fetch the whole guest closure
     again for the next erofs store image.
   - Keep `nix.settings.builders-use-substitutes = lib.mkForce false`.

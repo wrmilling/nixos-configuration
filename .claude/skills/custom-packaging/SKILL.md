@@ -14,11 +14,12 @@ Search nixpkgs first, including the revision pinned in `flake.lock` (a
 package can exist upstream even if it's not in whatever channel you're
 picturing) — use the `mcp-nixos` MCP tools rather than guessing. Only write
 a custom package if it's genuinely missing, or you deliberately want faster
-version bumps than nixpkgs channel promotion gives you (see `codegraph`).
+version bumps than nixpkgs channel promotion gives you.
 If you're porting an existing nixpkgs derivation for that
 reason, base it on the upstream `package.nix` and leave a comment noting
 where it came from and that build logic should stay in sync if upstream
-changes it — see `custom/pkgs/codegraph/default.nix` for the pattern.
+changes it — see the removed
+`custom/pkgs/codegraph/default.nix` in git history for the pattern.
 
 ## Layout
 
@@ -127,7 +128,7 @@ one-off utilities.
    `/latest` endpoint, which by definition excludes drafts and prereleases
    and uses authenticated `gh` (avoiding unauthenticated GitHub rate limits)
    — this is what most packages in the repo already do (`cc9s`,
-   `kubernetes-mcp-server`, `flux-operator-mcp`, `codegraph`):
+   `kubernetes-mcp-server`, `flux-operator-mcp`):
    ```sh
    new_version=$(gh api repos/<owner>/<repo>/releases/latest --jq .tag_name | sed 's/^v//')
    ```
@@ -171,7 +172,7 @@ one-off utilities.
 6. Finish with `echo "Updated <name> $old -> $new"`.
 7. Wire it up with `passthru.updateScript = ./update.sh;` in `default.nix`
    so `custom/pkgs/update.sh <name>` finds it. (A ported-from-nixpkgs
-   package like `codegraph` can instead expose `passthru.updateScript` as a
+   package can instead expose `passthru.updateScript` as a
    real derivation the way upstream nixpkgs does — the generic driver
    handles both: it runs a script directly if `update.sh` is executable,
    otherwise it builds `passthru.updateScript` and runs the result.)
