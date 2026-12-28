@@ -25,7 +25,7 @@ let
       for bin in rea rea-agents; do
         wrapProgram $out/bin/$bin \
           --set-default GHIDRA_INSTALL_DIR ${pkgs.ghidra}/lib/ghidra \
-          --set-default JAVA_HOME ${pkgs.openjdk21.home} \
+          --set-default JAVA_HOME ${pkgs.openjdk25.home} \
           --set-default REA_JADX_MCP_JAR ${pkgs.rea.jadxMcpJar} \
           --set-default REA_PWNTOOLS_PYTHON ${pkgs.rea.pwntoolsPython}/bin/python3 \
           --set-default REA_BINWALK_COMMAND ${lib.getExe pkgs.binwalk} \

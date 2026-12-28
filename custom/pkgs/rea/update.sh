@@ -43,7 +43,7 @@ jadx_release=$(tar -xzOf "$src_path" package/dist/android/JadxRelease.js)
 jadx_version=$(printf '%s' "$jadx_release" | sed -n 's/^ *version: "\(.*\)",$/\1/p' | head -1)
 jadx_hash=$(nix --extra-experimental-features nix-command hash to-sri --type sha256 "$(printf '%s' "$jadx_release" | sed -n 's/^ *sha256: "\(.*\)",$/\1/p')")
 
-pwntools_profile=$(tar -xzOf "$src_path" package/dist/native/pwntools/PwntoolsRelease.js | sed -n 's/^ *version: "\(pwntools@.*\)",$/\1/p')
+pwntools_profile=$(tar -xzOf "$src_path" package/dist/native/pwntools/PwntoolsProviderIdentity.js | sed -n 's/^ *version: "\(pwntools@.*\)",$/\1/p')
 profile_version() { printf '%s' "$pwntools_profile" | tr ';' '\n' | sed -n "s/^$1@//p"; }
 pwntools_version=$(profile_version pwntools)
 pyelftools_version=$(profile_version pyelftools)

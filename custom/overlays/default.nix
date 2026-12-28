@@ -28,8 +28,8 @@
   };
 
   modifications = final: prev: {
-    # Drop once nixpkgs includes https://github.com/NixOS/nixpkgs/pull/607236
-    unar = final.unstable-small.unar;
+    # Drop once the nixpkgs pname matches the dist metadata (onedrive-gui)
+    onedrivegui = prev.onedrivegui.overridePythonAttrs { pname = "onedrive-gui"; };
     # Drop once nixpkgs includes https://github.com/NixOS/nixpkgs/pull/607930
     uefi-firmware-parser = final.python3Packages.toPythonApplication final.python3Packages.uefi-firmware;
     # Drop once nixpkgs includes https://github.com/NixOS/nixpkgs/pull/607502
