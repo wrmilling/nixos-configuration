@@ -73,26 +73,6 @@
         "type": "github"
       }
     },
-    "fast-resume": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1798413789,
-        "narHash": "sha256-jmjdC5wUxGzp4ORvezzCkS9rLz32u/HMWIfYdf2YQ5g=",
-        "owner": "angristan",
-        "repo": "fast-resume",
-        "rev": "dcc5622a134ce16ac864f8d76ea1d9f79d6c927a",
-        "type": "github"
-      },
-      "original": {
-        "owner": "angristan",
-        "repo": "fast-resume",
-        "type": "github"
-      }
-    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -505,22 +485,6 @@
         "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst"
       }
     },
-    "nixpkgs-claude-desktop": {
-      "locked": {
-        "lastModified": 1786376003,
-        "narHash": "sha256-BpcaCTQDi5kgLdDD3HUGbUoPBXhTSry3eTIpeJ1XP6E=",
-        "owner": "minegameYTB",
-        "repo": "nixpkgs",
-        "rev": "c6fdb764a39b26dae69aa468427985a0ea4d4c7b",
-        "type": "github"
-      },
-      "original": {
-        "owner": "minegameYTB",
-        "repo": "nixpkgs",
-        "rev": "c6fdb764a39b26dae69aa468427985a0ea4d4c7b",
-        "type": "github"
-      }
-    },
     "nixpkgs-darwin": {
       "locked": {
         "lastModified": 1797947480,
@@ -689,7 +653,6 @@
       "inputs": {
         "claude-code-nix": "claude-code-nix",
         "darwin": "darwin",
-        "fast-resume": "fast-resume",
         "hardware": "hardware",
         "home-manager": "home-manager",
         "jovian": "jovian",
@@ -697,7 +660,6 @@
         "microvm": "microvm",
         "nix-citizen": "nix-citizen",
         "nixpkgs": "nixpkgs",
-        "nixpkgs-claude-desktop": "nixpkgs-claude-desktop",
         "nixpkgs-stable": "nixpkgs-stable",
         "nixpkgs-unstable-small": "nixpkgs-unstable-small",
         "nixpkgs-xr": "nixpkgs-xr",

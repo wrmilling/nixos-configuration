@@ -13,14 +13,6 @@
   # configurations without touching NixOS hosts.
   claude-code = inputs.claude-code-nix.overlays.default;
 
-  claude-desktop = final: _prev: {
-    claude-desktop =
-      (import inputs.nixpkgs-claude-desktop {
-        system = final.stdenv.hostPlatform.system;
-        config.allowUnfree = true;
-      }).claude-desktop;
-  };
-
   modifications = final: prev: {
     # Drop once nixpkgs' codegraph stops using Node 26, which it refuses to run on
     codegraph = prev.codegraph.override { nodejs-slim = final.nodejs-slim_24; };

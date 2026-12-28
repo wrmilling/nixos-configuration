@@ -43,7 +43,6 @@ The `custom/overlays` directory provides Nix overlays that are applied to the fl
 
 - `additions` — Adds the repository's custom packages from `custom/pkgs` into the final package set (`pkgs`).
 - `claude-code` — Exposes `pkgs.claude-code` from the `claude-code-nix` flake input. Kept separate from `additions` so it can be selectively applied to home-manager configs without touching NixOS hosts.
-- `claude-desktop` — Exposes `pkgs.claude-desktop` from the `nixpkgs-claude-desktop` flake input (allowUnfree).
 - `modifications` — Patches and overrides of existing packages (currently empty).
 - `stable-packages` — Makes a stable `nixpkgs` set available as `pkgs.stable` (configured with `allowUnfree = true`).
 - `unstable-small-packages` — Makes the `nixpkgs-unstable-small` set available as `pkgs.unstable-small` (configured with `allowUnfree = true`).

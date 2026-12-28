@@ -6,7 +6,6 @@
     nixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
     nixpkgs-stable.url = "https://channels.nixos.org/nixos-26.05/nixexprs.tar.zst";
     nixpkgs-unstable-small.url = "https://channels.nixos.org/nixos-unstable-small/nixexprs.tar.zst";
-    nixpkgs-claude-desktop.url = "github:minegameYTB/nixpkgs/c6fdb764a39b26dae69aa468427985a0ea4d4c7b";
 
     # Hardware
     hardware.url = "github:NixOS/nixos-hardware";

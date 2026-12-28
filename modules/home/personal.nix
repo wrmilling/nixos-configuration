@@ -110,7 +110,6 @@ in
       (lib.mkIf pkgs.stdenv.hostPlatform.isx86_64 [ pkgs.slack ])
       (lib.mkIf pkgs.stdenv.hostPlatform.isAarch64 [ ])
       [
-        pkgs.claude-desktop
         pkgs.element-desktop
         pkgs.signal-desktop
         pkgs.sable
