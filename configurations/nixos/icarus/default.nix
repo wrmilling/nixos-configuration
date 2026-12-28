@@ -69,6 +69,9 @@
 
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
+  # Enabled by microvm.nix, but there is nothing to merge with a single VM.
+  hardware.ksm.enable = false;
+
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 

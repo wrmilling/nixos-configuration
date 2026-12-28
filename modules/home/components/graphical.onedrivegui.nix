@@ -6,6 +6,30 @@
 }:
 let
   cfg = config.modules.home.graphical.onedrivegui;
+
+  applySettings = pkgs.writeShellApplication {
+    name = "onedrivegui-apply-settings";
+    runtimeInputs = with pkgs; [
+      gnugrep
+      gnused
+    ];
+    text = ''
+      set_key() {
+        [ -f "$1" ] || return 0
+        if grep -q "^$2 *=" "$1"; then
+          sed -i "s|^$2 *=.*|$2 = $3|" "$1"
+        else
+          printf '%s = %s\n' "$2" "$3" >> "$1"
+        fi
+      }
+
+      for conf in "${config.xdg.configHome}"/onedrive/accounts/*/config; do
+        set_key "$conf" monitor_interval '"1800"'
+      done
+      set_key "${config.xdg.configHome}/onedrive-gui/gui_settings" debug_level INFO
+      set_key "${config.xdg.configHome}/onedrive-gui/gui_settings" show_debug False
+    '';
+  };
 in
 {
   options.modules.home.graphical.onedrivegui = {
@@ -55,6 +79,8 @@ in
           StartLimitBurst = 5;
         };
         Service = {
+          # The GUI rewrites its settings on exit, so apply ours right before it starts.
+          ExecStartPre = "-${lib.getExe applySettings}";
           MemoryMax = cfg.memoryMax;
           OOMPolicy = "stop";
           Restart = "on-failure";

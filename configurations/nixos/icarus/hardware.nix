@@ -38,6 +38,7 @@
   # re-enumeration on resume instead of waiting for a failed unlock attempt
   # to trigger the kernel's own error recovery.
   powerManagement.resumeCommands = ''
+    ${pkgs.kmod}/bin/modprobe ath11k_pci || true
     for dev in /sys/bus/usb/devices/*/idVendor; do
       d=$(dirname "$dev")
       if [ "$(cat "$d/idVendor" 2>/dev/null)" = "06cb" ] && [ "$(cat "$d/idProduct" 2>/dev/null)" = "00df" ]; then
@@ -46,6 +47,11 @@
         echo 1 > "$d/authorized"
       fi
     done
+  '';
+
+  # The QCNFA765 Wi-Fi card raises spurious PMEs that wake the laptop from s2idle.
+  powerManagement.powerDownCommands = ''
+    ${pkgs.kmod}/bin/modprobe -r ath11k_pci || true
   '';
 
   # filesystem.nix enables rpcbind for NFS hosts; icarus has no NFS mounts and doesn't need it exposed.
