@@ -49,6 +49,21 @@
     done
   '';
 
+  # linux-firmware 20261224 breaks the QCNFA765 (https://github.com/CachyOS/CachyOS-PKGBUILDS/issues/2369);
+  # keep the previous image until a newer one is confirmed working.
+  hardware.firmware =
+    let
+      amss = pkgs.fetchurl {
+        url = "https://gitlab.com/kernel-firmware/linux-firmware/-/raw/20261124/ath11k/WCN6855/hw2.0/amss.bin";
+        hash = "sha256-4Ssj3cS40tKhCmUaXW/c0A9g/K6ITSz12tF2JyEfzf0=";
+      };
+    in
+    lib.mkBefore [
+      (pkgs.runCommand "wcn6855-firmware-20261124" { } ''
+        install -Dm444 ${amss} $out/lib/firmware/ath11k/WCN6855/hw2.0/amss.bin
+      '')
+    ];
+
   # The QCNFA765 Wi-Fi card raises spurious PMEs that wake the laptop from s2idle.
   powerManagement.powerDownCommands = ''
     ${pkgs.kmod}/bin/modprobe -r ath11k_pci || true
