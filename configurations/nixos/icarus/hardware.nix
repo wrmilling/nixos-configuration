@@ -38,7 +38,6 @@
   # re-enumeration on resume instead of waiting for a failed unlock attempt
   # to trigger the kernel's own error recovery.
   powerManagement.resumeCommands = ''
-    ${pkgs.kmod}/bin/modprobe ath11k_pci || true
     for dev in /sys/bus/usb/devices/*/idVendor; do
       d=$(dirname "$dev")
       if [ "$(cat "$d/idVendor" 2>/dev/null)" = "06cb" ] && [ "$(cat "$d/idProduct" 2>/dev/null)" = "00df" ]; then
@@ -47,6 +46,16 @@
         echo 1 > "$d/authorized"
       fi
     done
+  '';
+
+  # The EC wakes the laptop from s2idle on every 1% battery change. Ignore it when sleeping
+  # with the lid open; with it closed, keep it so opening the lid wakes (KDE re-suspends otherwise).
+  powerManagement.powerDownCommands = ''
+    if grep -q open /proc/acpi/button/lid/*/state; then
+      echo Y > /sys/module/acpi/parameters/ec_no_wakeup
+    else
+      echo N > /sys/module/acpi/parameters/ec_no_wakeup
+    fi
   '';
 
   # linux-firmware 20261224 breaks the QCNFA765 (https://github.com/CachyOS/CachyOS-PKGBUILDS/issues/2369);
@@ -63,11 +72,6 @@
         install -Dm444 ${amss} $out/lib/firmware/ath11k/WCN6855/hw2.0/amss.bin
       '')
     ];
-
-  # The QCNFA765 Wi-Fi card raises spurious PMEs that wake the laptop from s2idle.
-  powerManagement.powerDownCommands = ''
-    ${pkgs.kmod}/bin/modprobe -r ath11k_pci || true
-  '';
 
   # filesystem.nix enables rpcbind for NFS hosts; icarus has no NFS mounts and doesn't need it exposed.
   services.rpcbind.enable = lib.mkForce false;
